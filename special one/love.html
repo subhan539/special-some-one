@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposal</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #ffe0e9, #ffb6c1);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Big Heart */
+    .big-heart {
+      font-size: 6rem;
+      color: red;
+      cursor: pointer;
+      position: relative;
+      animation: heartbeat 1.5s infinite;
+      transition: transform 1s ease, opacity 1s ease;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Broken Heart state */
+    .broken {
+      animation: break 1s forwards;
+    }
+
+    @keyframes break {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: rotate(20deg) scale(1.2); opacity: 0.8; }
+      100% { transform: rotate(-30deg) scale(0.5); opacity: 0; }
+    }
+
+    /* Proposal section (hidden first) */
+    .proposal {
+      display: none;
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease forwards;
+    }
+
+    .proposal h1 {
+      font-size: 2.5rem;
+      color: #ff3366;
+      text-shadow: 0 0 15px #ff4e50, 0 0 25px #ff0000;
+      margin: 0 0 20px;
+      animation: heartbeat 2s infinite;
+    }
+
+    .proposal p {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ff4e50, #ff3366);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: fall linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10vh); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 1: Big Heart -->
+  <div class="big-heart" id="bigHeart">❤️</div>
+
+  <!-- Step 2: Proposal -->
+  <div class="proposal" id="proposal">
+    <h1>I LOVE YOU VERYYYYYY MUCCCCHHHHHHHHH</h1>
+    <p> YOU ARE MY EVERYTHING, MY FOREVER , MY FIRST AND LAST LOVE ITS YOU APSE MOHABBAT SHURU HOIE THI APP PR KHATM HOJAYEGI 
+       AGER APNE MUJHY CHORDIA TOU HUM NHI REHPAYENGY REH SAKTE TOU ZID
+        NHI KRTE CHORDETY YAKKEN KAROU LAKIN ABB APNY DILL MAIN ASIEE JAGA BANA LI 
+        JAHA KISE KO ENTRY NHI MILSAKTI APKE ILAWA APP THI APP HON APP ROHOGI BASSS
+        NA KOI ASKTA HN NA KOOI AYEGA SIRF APPPP
+        PLEASE APPP MAANN JAOU NA  PLZZZ PLZZ PLZZ PLZZZ PLZZZ PLZZZZ PLZZZ❤️</p>
+  </div>
+
+  <script>
+    const bigHeart = document.getElementById("bigHeart");
+    const proposal = document.getElementById("proposal");
+
+    bigHeart.addEventListener("click", () => {
+      bigHeart.classList.add("broken");
+
+      setTimeout(() => {
+        bigHeart.style.display = "none";   // hide heart
+        proposal.style.display = "block";  // show proposal
+      }, 1200); // wait until break animation ends
+    });
+
+    // Falling hearts effect
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
